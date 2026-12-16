@@ -10,7 +10,7 @@ export const perfil = {
   cidade: 'Campinas – SP',
   email: 'esturrarigabi@gmail.com',
   github: 'https://github.com/ESTURRARI',
-  linkedin: '', // coloque aqui o link do seu LinkedIn
+  linkedin: 'https://www.linkedin.com/in/gabriella-esturrari/',
 }
 
 export const habilidades = [
