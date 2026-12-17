@@ -29,7 +29,9 @@ section{padding:clamp(80px,11vw,150px) 0;position:relative}
 .grad{background:linear-gradient(100deg,#fff 10%,var(--ice) 50%,var(--acc) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid #ffffff2e;background:var(--glass);transition:background .3s,border-color .3s,transform .25s cubic-bezier(.2,.8,.2,1)}
 .btn.solid{background:var(--acc);color:#081226;border-color:var(--acc);box-shadow:0 10px 40px -12px var(--acc)}
-.btn:hover{border-color:var(--ice)}
+.btn:hover{border-color:var(--ice);background:#ffffff14;transform:translateY(-2px)}
+.btn.solid:hover{background:#b6d4f0;border-color:#b6d4f0}
+.card .btn.solid:hover{background:#e6eef8}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;padding:8px 16px 8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--glass);margin-bottom:24px}
@@ -632,9 +634,8 @@ const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');cle
 
 addEventListener('pointermove',e=>{
  const a=e.target.closest('.art');if(a&&!calm){const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;a.style.setProperty('--x',(x+.5)*100+'%');a.style.setProperty('--y',(y+.5)*100+'%');a.querySelector('img').style.transform=`rotateY(${x*26}deg) rotateX(${-y*26}deg) scale(1.06)`}
- const m=e.target.closest('.mag');if(m&&fine&&!calm){const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`}
 },{passive:true});
-document.addEventListener('pointerout',e=>{const m=e.target.closest('.mag');if(m&&!m.contains(e.relatedTarget))m.style.transform='';const a=e.target.closest('.art');if(a&&!a.contains(e.relatedTarget))a.querySelector('img').style.transform=''});
+document.addEventListener('pointerout',e=>{const a=e.target.closest('.art');if(a&&!a.contains(e.relatedTarget))a.querySelector('img').style.transform=''});
 
 /* ---------- tudo que se move com a rolagem ---------- */
 let lastY=0,tick=false;
