@@ -144,7 +144,8 @@ nav .wrap{display:flex;align-items:center;gap:12px;height:58px;padding:0 8px 0 2
 .say span.b{color:#9ec5ea}
 
 /* áreas */
-.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:50px}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:50px}
+@media(max-width:860px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.areas{grid-template-columns:minmax(0,1fr)}}
 .area{position:relative;padding:26px;border-radius:26px;overflow:hidden;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,background .4s,box-shadow .5s}
 .area::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#3d5f9e,#a9d6e5);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .area:hover{transform:translateY(-10px);border-color:#a9d6e566;background:#ffffff0f;box-shadow:0 30px 60px -30px #3d5f9e}
@@ -520,7 +521,8 @@ const areas=[
  ['Área','Area','Front-end','Front-end','React, Next.js, HTML, CSS e muita animação.','React, Next.js, HTML, CSS and lots of animation.',80],
  ['Área','Area','Back-end','Back-end','Python com FastAPI e Django, APIs REST e bancos SQL.','Python with FastAPI and Django, REST APIs and SQL databases.',70],
  ['Área','Area','Testes (QA)','Testing (QA)','Selenium, Pytest e Postman. Minha maior experiência prática.','Selenium, Pytest and Postman. My most hands-on experience.',80],
- ['Área','Area','Projetos (PO)','Product (PO)','Requisitos, documentação e organização do time.','Requirements, documentation and team organization.',65]];
+ ['Área','Area','Projetos (PO)','Product (PO)','Requisitos, documentação e organização do time.','Requirements, documentation and team organization.',65],
+ ['Área','Area','Administrativo','Administration','Logística, chamados, processos internos e contato entre áreas.','Logistics, tickets, internal processes and cross-team communication.',75]];
 const repos=[['api-tarefas','API de Tarefas','Back-end','API REST para gerenciar tarefas com filtros por status e prioridade, documentação automática e testes.','REST API to manage tasks with status and priority filters, automatic docs and tests.','Python · FastAPI · PostgreSQL · Pytest · Docker'],
  ['agenda-facil','Agenda Fácil','Full-stack','Sistema de agendamento: o cliente escolhe serviço, dia e horário, e o sistema evita conflitos.','Booking system: the client picks a service, day and time, and the system avoids conflicts.','React · Vite · Tailwind · Django · Docker'],
  ['testes-portfolio','Testes do Portfólio','Testes','Testes automatizados de interface com Selenium que validam este site a cada atualização.','Automated UI tests with Selenium that check this site on every update.','Python · Selenium · Pytest · GitHub Actions'],
@@ -558,7 +560,8 @@ const sk=[['Design','Figma','Protótipos, telas e fluxos de navegação.','Proto
  ['Front-end','React e Next.js','Componentes e aplicações com TypeScript.','Components and apps with TypeScript.'],['Front-end','HTML, CSS e Tailwind','Layouts responsivos e acessíveis.','Responsive, accessible layouts.'],['Front-end','JavaScript e Vite','Interatividade e animações.','Interactivity and animation.'],
  ['Back-end','Python','FastAPI, Django e Pandas.','FastAPI, Django and Pandas.'],['Back-end','Bancos de dados','PostgreSQL, SQLite e SQL.','PostgreSQL, SQLite and SQL.'],['Back-end','Docker','Ambientes padronizados.','Consistent environments.'],
  ['Testes','Selenium e Pytest','Testes automatizados de interface e API.','Automated UI and API tests.'],['Testes','Postman e Bruno','Teste e documentação de APIs.','API testing and documentation.'],['Testes','GitHub Actions','Testes a cada atualização do código.','Tests on every code update.'],
- ['Gestão','Gestão de projetos','Fundação Bradesco.','Fundação Bradesco.'],['Gestão','Metodologias ágeis','Requisitos e documentação.','Requirements and documentation.']];
+ ['Gestão','Gestão de projetos','Fundação Bradesco.','Fundação Bradesco.'],['Gestão','Metodologias ágeis','Requisitos e documentação.','Requirements and documentation.'],
+ ['Administrativo','Logística e chamados','Ocorrências de entrega, coletas e resolução de demandas.','Delivery issues, pickups and request resolution.'],['Administrativo','Processos internos','Emissão de débitos e controle de processos.','Issuing debits and controlling processes.'],['Administrativo','Comunicação','Contato com diferentes áreas e unidades.','Working with different departments and branches.']];
 const tl=[['2023','Assistente Administrativo · DPaschoal','Administrative Assistant · DPaschoal','Logística, chamados e processos internos.','Logistics, tickets and internal processes.'],
  ['2025','Técnica em Desenvolvimento de Sistemas · Robert Bosch','Systems Development Technician · Robert Bosch','Projetos em equipe: Vision, Salus e Logitter.','Team projects: Vision, Salus and Logitter.'],
  ['2026','3º lugar no hackathon','3rd place at the hackathon','Com o Salus, em duas semanas.','With Salus, in two weeks.'],
@@ -585,8 +588,8 @@ function render(){
  $('#jobs').innerHTML=jobs.map(j=>`<div class="job"><time>${j[0]}</time><div><h3>${t(j[2],j[3])}</h3><em>${j[1]}</em><ul>${j[4].map(x=>`<li>${t(x[0],x[1])}</li>`).join('')}</ul></div></div>`).join('');
  $('#edu').innerHTML=edu.map(e=>`<div class="job"><time>${e[0]}</time><div><h3>${t(e[2],e[3])}</h3><em>${e[1]} · ${t(e[4],e[5])}</em></div></div>`).join('');
  const cats=['Tudo',...new Set(sk.map(s=>s[0]))];
- $('#tabs').innerHTML=cats.map(c=>`<button type="button" class="${c===skF?'on':''}" data-c="${c}">${c==='Tudo'?t('Tudo','All'):c==='Testes'?t('Testes','Testing'):c==='Gestão'?t('Gestão','Management'):c}</button>`).join('');
- $('#skills').innerHTML=sk.map(s=>`<div class="glass sk ${skF!=='Tudo'&&s[0]!==skF?'off':''}"><em>${s[0]==='Testes'?t('Testes','Testing'):s[0]==='Gestão'?t('Gestão','Management'):s[0]}</em><h3>${s[1]==='Identidade visual'?t(s[1],'Visual identity'):s[1]==='Bancos de dados'?t(s[1],'Databases'):s[1]==='Gestão de projetos'?t(s[1],'Project management'):s[1]==='Metodologias ágeis'?t(s[1],'Agile methods'):s[1]}</h3><p>${t(s[2],s[3])}</p></div>`).join('');
+ $('#tabs').innerHTML=cats.map(c=>`<button type="button" class="${c===skF?'on':''}" data-c="${c}">${c==='Tudo'?t('Tudo','All'):c==='Testes'?t('Testes','Testing'):c==='Gestão'?t('Gestão','Management'):c==='Administrativo'?t('Administrativo','Administration'):c}</button>`).join('');
+ $('#skills').innerHTML=sk.map(s=>`<div class="glass sk ${skF!=='Tudo'&&s[0]!==skF?'off':''}"><em>${s[0]==='Testes'?t('Testes','Testing'):s[0]==='Gestão'?t('Gestão','Management'):s[0]==='Administrativo'?t('Administrativo','Administration'):s[0]}</em><h3>${s[1]==='Identidade visual'?t(s[1],'Visual identity'):s[1]==='Bancos de dados'?t(s[1],'Databases'):s[1]==='Gestão de projetos'?t(s[1],'Project management'):s[1]==='Metodologias ágeis'?t(s[1],'Agile methods'):s[1]==='Logística e chamados'?t(s[1],'Logistics and tickets'):s[1]==='Processos internos'?t(s[1],'Internal processes'):s[1]==='Comunicação'?t(s[1],'Communication'):s[1]}</h3><p>${t(s[2],s[3])}</p></div>`).join('');
  $('#tl').innerHTML='<span class="fill" id="tlfill"></span>'+tl.map(e=>`<div class="ev"><time>${e[0]}</time><div><h3>${t(e[1],e[2])}</h3><p>${t(e[3],e[4])}</p></div></div>`).join('');
  $$('.name').forEach(n=>{const w=JSON.parse(n.dataset.w);n.innerHTML=w.map((s,i)=>`<button type="button" data-i="${i}" aria-label="${s}">${(s.match(/[A-ZÁÉÍÓÚ]/)||[s[0]])[0]}</button>`).join('')});
  $$('.sw').forEach(s=>{s.innerHTML=JSON.parse(s.dataset.c).map(([h,n])=>`<button type="button" data-h="${h}"><i style="background:${h}"></i>${n} · ${h}</button>`).join('')});
