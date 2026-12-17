@@ -41,7 +41,7 @@ section{padding:clamp(80px,11vw,150px) 0;position:relative}
 #prog{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--ice),var(--acc));z-index:60}
 
 /* nav */
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,calc(100% - 24px));border:1px solid var(--line);border-radius:999px;background:#081226c4;backdrop-filter:blur(16px);transition:transform .4s}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,calc(100% - 24px));border:1px solid var(--line);border-radius:999px;background:#081226c4;transition:transform .4s}
 nav.hide{transform:translate(-50%,-120%)}
 nav .wrap{display:flex;align-items:center;gap:12px;height:58px;padding:0 8px 0 22px}
 .mark{font-family:Unbounded;font-weight:800;font-size:17px;text-decoration:none;margin-right:auto}
@@ -81,7 +81,23 @@ nav .wrap{display:flex;align-items:center;gap:12px;height:58px;padding:0 8px 0 2
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:120px 0 80px;overflow:hidden;background:radial-gradient(70% 60% at 80% 20%,#1c2f5599 0,transparent 60%),radial-gradient(60% 50% at 5% 95%,#1f5a7a66 0,transparent 60%)}
-#field{position:absolute;inset:0;width:100%;height:100%}
+.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;will-change:transform}
+.aurora i:nth-child(1){left:-20vmax;top:-30vmax;background:radial-gradient(circle,#2c5aa066 0,transparent 62%);animation:au1 26s ease-in-out infinite alternate}
+.aurora i:nth-child(2){right:-25vmax;top:-10vmax;background:radial-gradient(circle,#3d7fb855 0,transparent 62%);animation:au2 32s ease-in-out infinite alternate}
+.aurora i:nth-child(3){left:20vmax;bottom:-45vmax;background:radial-gradient(circle,#1f6a8a55 0,transparent 62%);animation:au3 38s ease-in-out infinite alternate}
+@keyframes au1{to{transform:translate(18vmax,12vmax)}}
+@keyframes au2{to{transform:translate(-16vmax,14vmax)}}
+@keyframes au3{to{transform:translate(-14vmax,-16vmax)}}
+.rays{position:absolute;inset:-10% 0 0;mix-blend-mode:screen}
+.rays u{position:absolute;top:-10%;width:9vw;height:120%;background:linear-gradient(180deg,#a9d6e533,transparent 75%);transform-origin:top center;animation:ray 9s ease-in-out infinite alternate;will-change:transform,opacity}
+.rays u:nth-child(1){left:18%;transform:rotate(14deg);animation-delay:-2s}
+.rays u:nth-child(2){left:38%;width:5vw;transform:rotate(10deg);animation-duration:11s}
+.rays u:nth-child(3){left:58%;width:12vw;transform:rotate(16deg);animation-delay:-5s}
+.rays u:nth-child(4){left:78%;width:6vw;transform:rotate(12deg);animation-duration:13s}
+@keyframes ray{0%{opacity:.25;translate:0 0}100%{opacity:.9;translate:3vw 0}}
+.bubbles b{position:absolute;bottom:-30px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid #a9d6e588;background:radial-gradient(circle at 30% 30%,#ffffff55,transparent 60%);animation:rise var(--d) linear infinite;will-change:transform}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}50%{transform:translate(var(--w),-55vh)}100%{transform:translate(0,-110vh);opacity:0}}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
 .hero h1{font-size:clamp(40px,5.8vw,84px);font-weight:800}
 .hero h1 span{display:block;overflow-x:visible;overflow-y:clip;padding-bottom:.08em;white-space:nowrap}
@@ -158,7 +174,7 @@ nav .wrap{display:flex;align-items:center;gap:12px;height:58px;padding:0 8px 0 2
 .pc p{color:var(--mute);font-size:15px;margin:0}
 .pc .pills{margin-top:6px}.pc .pills span{font-size:12px;padding:5px 10px}
 .pc .go{margin-top:auto;padding-top:12px;font-weight:600;color:var(--acc);font-size:14px}
-.modal{position:fixed;inset:0;z-index:92;background:#0a0b08e6;backdrop-filter:blur(8px);overflow-y:auto;padding:clamp(12px,4vw,50px) clamp(10px,3vw,40px);opacity:0;transition:opacity .35s}
+.modal{position:fixed;inset:0;z-index:92;background:#060f20f0;overflow-y:auto;padding:clamp(12px,4vw,50px) clamp(10px,3vw,40px);opacity:0;transition:opacity .35s}
 .modal.on{opacity:1}
 .mpanel{max-width:1080px;margin:0 auto;position:relative;transform:translateY(30px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .modal.on .mpanel{transform:none}
@@ -313,7 +329,7 @@ body.lock{overflow:hidden}
 <body>
 <div id="intro" aria-hidden="true"><div><span>Gabriella</span><span class="out">Esturrari</span></div><i></i></div>
 <div id="curtain" aria-hidden="true"><div class="wv back" style="color:#3d5f9e"><svg viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 Q 180 0 360 80 T 720 80 T 1080 80 T 1440 80 V150 H0Z" fill="currentColor"/></svg></div><div class="wv" style="color:#1c2f55"><svg viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 Q 180 0 360 80 T 720 80 T 1080 80 T 1440 80 V150 H0Z" fill="currentColor"/></svg><b id="ctext"></b></div></div>
-<div id="glow" aria-hidden="true"></div>
+
 <div id="prog"></div>
 
 <nav id="nav"><div class="wrap">
@@ -330,7 +346,7 @@ body.lock{overflow:hidden}
 <!-- ================= INÍCIO ================= -->
 <main class="view" id="v-inicio">
 <header class="hero" id="topo">
-  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><span class="rays"><u></u><u></u><u></u><u></u></span><span class="bubbles"><b style="left:33%;--s:10px;--d:13s;--w:16px;animation-delay:-12s"></b><b style="left:64%;--s:8px;--d:13s;--w:-26px;animation-delay:-0s"></b><b style="left:54%;--s:14px;--d:16s;--w:21px;animation-delay:-1s"></b><b style="left:31%;--s:14px;--d:20s;--w:-7px;animation-delay:-8s"></b><b style="left:25%;--s:6px;--d:16s;--w:-17px;animation-delay:-0s"></b><b style="left:85%;--s:10px;--d:24s;--w:-13px;animation-delay:-6s"></b><b style="left:24%;--s:10px;--d:16s;--w:10px;animation-delay:-11s"></b><b style="left:14%;--s:14px;--d:17s;--w:12px;animation-delay:-12s"></b><b style="left:67%;--s:8px;--d:14s;--w:-15px;animation-delay:-15s"></b><b style="left:38%;--s:6px;--d:20s;--w:23px;animation-delay:-9s"></b><b style="left:3%;--s:10px;--d:21s;--w:15px;animation-delay:-9s"></b><b style="left:68%;--s:8px;--d:18s;--w:-3px;animation-delay:-19s"></b><b style="left:39%;--s:12px;--d:19s;--w:-20px;animation-delay:-7s"></b><b style="left:42%;--s:10px;--d:24s;--w:-28px;animation-delay:-2s"></b></span></div>
   <div class="wrap">
     <div>
       <div class="eyebrow"><span class="dot"></span><span data-pt="Técnica em Desenvolvimento de Sistemas" data-en="Systems Development Technician">Técnica em Desenvolvimento de Sistemas</span></div>
@@ -626,29 +642,12 @@ document.addEventListener('pointerout',e=>{const n=e.target.closest('.name');if(
 const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(el.t);el.t=setTimeout(()=>el.classList.remove('on'),1600)};
 
 /* cursor, brilho, holofote, botões magnéticos */
-const glow=$('#glow');
+
 addEventListener('pointermove',e=>{
- glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
- const g=e.target.closest('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px')}
  const a=e.target.closest('.art');if(a&&!calm){const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;a.style.setProperty('--x',(x+.5)*100+'%');a.style.setProperty('--y',(y+.5)*100+'%');a.querySelector('img').style.transform=`rotateY(${x*26}deg) rotateX(${-y*26}deg) scale(1.06)`}
  const m=e.target.closest('.mag');if(m&&fine&&!calm){const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`}
 },{passive:true});
 document.addEventListener('pointerout',e=>{const m=e.target.closest('.mag');if(m&&!m.contains(e.relatedTarget))m.style.transform='';const a=e.target.closest('.art');if(a&&!a.contains(e.relatedTarget))a.querySelector('img').style.transform=''});
-
-/* partículas */
-const cv=$('#field'),cx=cv.getContext('2d'),dpr=devicePixelRatio||1;let W=0,H=0,pts=[],mo={x:-999,y:-999};
-function size(){W=cv.width=cv.clientWidth*dpr;H=cv.height=cv.clientHeight*dpr;const n=Math.min(55,Math.floor(cv.clientWidth*cv.clientHeight/22000));
- pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,c:['#a9d6e5','#9ec5ea','#7d9bd6'][Math.random()*3|0],r:(Math.random()*1.6+1)*dpr}))}
-const ro=new ResizeObserver(size);ro.observe(cv);
-cv.parentElement.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mo.x=(e.clientX-b.left)*dpr;mo.y=(e.clientY-b.top)*dpr});
-cv.parentElement.addEventListener('pointerleave',()=>{mo.x=mo.y=-999});
-function draw(){if(cur==='inicio'&&scrollY<innerHeight*1.2){cx.clearRect(0,0,W,H);const R=130*dpr;
- for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-mo.x,dy=p.y-mo.y,d=Math.hypot(dx,dy)||1;if(d<R*1.2){p.x+=dx/d*1.8;p.y+=dy/d*1.8}}
- cx.strokeStyle='#a9d6e5';cx.lineWidth=dpr*.8;
- for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<R){cx.globalAlpha=(1-d/R)*.28;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
- cx.globalAlpha=.85;for(const p of pts){cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}}
- if(!calm)requestAnimationFrame(draw)}
-requestAnimationFrame(draw);
 
 /* ---------- tudo que se move com a rolagem ---------- */
 let lastY=0,tick=false;
