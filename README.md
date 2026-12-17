@@ -1,22 +1,23 @@
-# Portfólio — Gabriella Baldoni
+# Portfólio — Gabriella Esturrari
 
-Meu site pessoal, com meus projetos, habilidades e estudos de caso.
+Meu site pessoal: projetos, identidade visual, habilidades e trajetória.
 
 🔗 **Acesse:** https://esturrari.github.io/portfolio/
 
-## Tecnologias
-
-- **React** com componentes funcionais e `useState`
-- **Vite** para desenvolvimento e build
-- **Tailwind CSS** para o visual responsivo
-- **GitHub Actions + GitHub Pages** para publicar automaticamente a cada `push`
-
 ## Destaques
 
-- Filtro de projetos por categoria (Front-end, Back-end, Full-stack, Testes)
-- Seção de **estudos de caso** dos projetos que fiz na Robert Bosch (problema, solução e meu papel, sem expor código interno)
-- Todo o conteúdo fica em um único arquivo (`src/data.js`), separado da interface
-- Atributos `data-testid` para os testes automatizados do repositório [testes-portfolio](https://github.com/ESTURRARI/testes-portfolio)
+- Tela de abertura animada, cursor personalizado e fundo de partículas interativo
+- Projetos em destaque (Vision, Salus e Logitter) em cards que se empilham durante a rolagem
+- Siglas interativas: passe o mouse nas letras para ver o significado de cada nome
+- Paletas de cores de cada identidade visual, com clique para copiar o código da cor
+- Filtro dos projetos de código aberto e das habilidades por categoria
+- Atributos `data-testid` usados pelos testes automatizados do repositório [testes-portfolio](https://github.com/ESTURRARI/testes-portfolio)
+
+## Tecnologias
+
+- HTML, CSS e JavaScript puros, sem bibliotecas
+- **Vite** para o build
+- **GitHub Actions + GitHub Pages** para publicar automaticamente a cada `push`
 
 ## Como rodar
 
