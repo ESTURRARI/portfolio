@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg">
 <meta name="description" content="Portfólio de Gabriella Esturrari, Técnica em Desenvolvimento de Sistemas: design, desenvolvimento, testes e gestão de projetos.">
 <title>Gabriella Esturrari — Portfólio</title>
-<meta name="claude:search" content="Portfólio pessoal de uma técnica em desenvolvimento de sistemas, com páginas de início, sobre mim e resumo. Fundo escuro com verde-oliva, marrom e azul-escuro, animações ligadas à rolagem, cards de projeto empilhados, galeria horizontal de interesses pessoais e troca entre português e inglês. Parecido com um portfólio de designer feito no Framer.">
+<meta name="claude:search" content="Portfólio pessoal de uma técnica em desenvolvimento de sistemas, com páginas de início, sobre mim e resumo. Fundo escuro com verde-oliva, marrom e azul-escuro, animações ligadas à rolagem, cards de projeto empilhados, passos do processo de trabalho que acendem na rolagem e troca entre português e inglês. Parecido com um portfólio de designer feito no Framer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -190,16 +190,16 @@ nav .wrap{display:flex;align-items:center;gap:12px;height:58px;padding:0 8px 0 2
 .wave{display:inline-block;transform-origin:70% 80%;animation:wave 2.4s ease-in-out infinite}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-8deg)}}
 @media(max-width:860px){.hello{grid-template-columns:minmax(0,1fr)}}
-.pin{height:320vh;position:relative}
-.pin .stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.track{display:flex;gap:20px;padding:0 clamp(16px,4vw,40px);will-change:transform;margin-top:40px}
-.ob{flex:none;width:clamp(240px,26vw,330px);aspect-ratio:3/4;border-radius:28px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;border:1px solid #ffffff1f;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.ob:hover{transform:translateY(-10px) rotate(-1.5deg)}
-.ob svg{position:absolute;top:24px;right:24px;width:44%;opacity:.9}
-.ob b{font-family:Unbounded;font-size:22px;font-weight:600;line-height:1.15}
-.ob span{font-size:14px;opacity:.8;margin-top:8px}
-.ob .big{position:absolute;left:20px;top:14px;font-family:Unbounded;font-weight:800;font-size:110px;line-height:1;opacity:.12}
-@media(max-width:760px){.pin{height:auto}.pin .stick{position:relative;height:auto;padding:80px 0}.track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}.ob{scroll-snap-align:start}}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(30px,6vw,90px)}
+.proc-h{position:sticky;top:120px;align-self:start}
+.step{display:grid;grid-template-columns:70px minmax(0,1fr);gap:20px;padding:34px 0;border-bottom:1px solid var(--line);opacity:.28;transform:translateX(20px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.step.lit{opacity:1;transform:none}
+.step i{font-style:normal;font-family:Unbounded;font-weight:600;font-size:15px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:background .5s,color .5s}
+.step.lit i{background:var(--acc);color:#12130f;border-color:var(--acc)}
+.step b{display:block;font-family:Unbounded;font-size:22px;font-weight:600;margin-bottom:6px}
+.step em{font-style:normal;font-size:12px;font-weight:600;color:var(--ice)}
+.step p{color:var(--mute);margin:6px 0 0}
+@media(max-width:860px){.proc{grid-template-columns:minmax(0,1fr)}.proc-h{position:static}}
 .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;border-top:1px solid var(--line);margin-top:50px}
 .val{padding:30px 26px 30px 0;border-bottom:1px solid var(--line)}
 .val b{display:block;font-family:Unbounded;font-size:24px;font-weight:600;margin-bottom:10px}
@@ -384,11 +384,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="say" id="say2" data-pt="Eu acredito que um bom sistema começa antes do código: no nome certo, nas cores certas e em entender quem vai usar." data-en="I believe a good system starts before the code: with the right name, the right colors and understanding who will use it."></p>
 </div></section>
 
-<div class="pin" id="pin"><div class="stick">
-  <div class="wrap"><h2><span data-pt="Coisas que eu" data-en="Things I">Coisas que eu</span> <span class="out" data-pt="amo" data-en="love">amo</span></h2>
-  <p class="lead" style="margin-top:14px" data-pt="Do momento ou de sempre. Role para ver." data-en="Lately or forever. Keep scrolling.">Do momento ou de sempre. Role para ver.</p></div>
-  <div class="track" id="track"></div>
-</div></div>
+<section style="padding-top:20px"><div class="wrap proc">
+  <div class="proc-h"><h2 class="rv"><span data-pt="Como eu" data-en="How I">Como eu</span> <span class="out" data-pt="trabalho" data-en="work">trabalho</span></h2>
+  <p class="lead rv" style="margin-top:16px" data-pt="Do problema ao sistema funcionando, passando por todas as áreas." data-en="From the problem to a working system, through every area.">Do problema ao sistema funcionando, passando por todas as áreas.</p></div>
+  <div id="steps"></div>
+</div></section>
 
 <section><div class="wrap">
   <h2 class="rv"><span data-pt="O que me" data-en="What">O que me</span> <span class="out" data-pt="move" data-en="drives me">move</span></h2>
@@ -461,25 +461,12 @@ const repos=[['api-tarefas','API de Tarefas','Back-end','API REST para gerenciar
  ['agenda-facil','Agenda Fácil','Full-stack','Sistema de agendamento: o cliente escolhe serviço, dia e horário, e o sistema evita conflitos.','Booking system: the client picks a service, day and time, and the system avoids conflicts.','React · Vite · Tailwind · Django · Docker'],
  ['testes-portfolio','Testes do Portfólio','Testes','Testes automatizados de interface com Selenium que validam este site a cada atualização.','Automated UI tests with Selenium that check this site on every update.','Python · Selenium · Pytest · GitHub Actions'],
  ['portfolio','Este portfólio','Front-end','Site com animações ligadas à rolagem, três páginas e troca de idioma.','Site with scroll-driven animations, three pages and a language switch.','HTML · CSS · JavaScript · Vite · GitHub Pages']];
-const obs=[
- ['#24407a','#0d1a38','Logos com história','Logos with a story','Todo nome que eu crio tem um porquê.','Every name I create has a reason.','circle'],
- ['#0f8a3e','#00361d','Marvel','Marvel','O Vision nasceu do Visão.','Vision was born from Marvel\'s Vision.','gem'],
- ['#4a3322','#1b120b','Séries e filmes em inglês','Shows and movies in English','É assim que eu treino o inglês.','That\'s how I practice my English.','play'],
- ['#1c2f55','#0b1224','Teen Wolf','Teen Wolf','Virou até uma API.','It even became an API.','moon'],
- ['#8a1c1c','#2b0707','Alice in Borderland','Alice in Borderland','Virou um jogo web de caça ao tesouro.','It became a treasure-hunt web game.','card'],
- ['#8a5a35','#3a2312','Modelagem 3D','3D modeling','Blender para dar forma às ideias.','Blender to give ideas a shape.','cube'],
- ['#0a6a8a','#03222e','Realidade aumentada','Augmented reality','Treinamento no Meta Quest no meu TCC.','Meta Quest training in my final project.','vr'],
- ['#2c4a85','#0e1a36','Games','Games','Meu próximo projeto é um jogo em Unity.','My next project is a Unity game.','pad'],
- ['#6f7d3a','#262c12','Organizar tudo','Organizing everything','Listas, quadros e prazos.','Lists, boards and deadlines.','check']];
-const icons={circle:'<circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="6"/><circle cx="50" cy="50" r="14" fill="#fff"/>',
- gem:'<path d="M25 30h50l15 18-40 42-40-42z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>',
- play:'<rect x="10" y="20" width="80" height="60" rx="10" fill="none" stroke="#fff" stroke-width="6"/><path d="M42 36l22 14-22 14z" fill="#fff"/>',
- moon:'<path d="M65 15a38 38 0 1 0 20 55A30 30 0 1 1 65 15z" fill="#fff"/>',
- card:'<rect x="22" y="10" width="56" height="80" rx="8" fill="none" stroke="#fff" stroke-width="6"/><path d="M50 32l12 18-12 18-12-18z" fill="#fff"/>',
- cube:'<path d="M50 10l36 20v40L50 90 14 70V30z M50 50L14 30 M50 50l36-20 M50 50v40" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>',
- vr:'<rect x="8" y="30" width="84" height="40" rx="14" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="50" r="8" fill="#fff"/><circle cx="68" cy="50" r="8" fill="#fff"/>',
- pad:'<rect x="8" y="28" width="84" height="44" rx="22" fill="none" stroke="#fff" stroke-width="6"/><path d="M28 42v16M20 50h16" stroke="#fff" stroke-width="6"/><circle cx="68" cy="46" r="5" fill="#fff"/><circle cx="76" cy="56" r="5" fill="#fff"/>',
- check:'<rect x="14" y="14" width="72" height="72" rx="14" fill="none" stroke="#fff" stroke-width="6"/><path d="M30 52l14 14 28-30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'};
+const steps=[['Entender','Understand','Produto (PO)','Product (PO)','Converso com quem vai usar, levanto requisitos e organizo as tarefas do time.','I talk to the people who will use it, gather requirements and organize the team\'s tasks.'],
+ ['Dar identidade','Give it an identity','Design','Design','Nome, logo e paleta de cores com conceito, como no Vision, no Salus e no Logitter.','Name, logo and color palette with a concept, as in Vision, Salus and Logitter.'],
+ ['Desenhar','Design the screens','UI','UI','Telas e fluxos no Figma, pensando em quem vai usar.','Screens and flows in Figma, built around the user.'],
+ ['Construir','Build','Desenvolvimento','Development','Front-end com React e back-end com Python, FastAPI ou Django.','Front-end with React and back-end with Python, FastAPI or Django.'],
+ ['Testar','Test','Qualidade (QA)','Quality (QA)','Testes automatizados com Selenium e Pytest, e APIs no Postman.','Automated tests with Selenium and Pytest, and APIs in Postman.'],
+ ['Documentar e entregar','Document and ship','Projeto','Project','Documentação clara e apresentação do resultado para o time.','Clear documentation and a presentation of the result to the team.']];
 const vals=[['Criatividade','Creativity','Ideias com conceito, do nome à última tela.','Ideas with a concept, from the name to the last screen.'],
  ['Curiosidade','Curiosity','Gosto de aprender cada área: design, código, testes e gestão.','I like learning every area: design, code, testing and management.'],
  ['Organização','Organization','Projeto bom é projeto que sai do papel no prazo.','A good project is one that gets done on time.'],
@@ -524,7 +511,7 @@ function render(){
  $('#ftabs').innerHTML=fc.map(c=>`<button type="button" data-testid="filtro-${c}" aria-pressed="${c===rpF}" class="${c===rpF?'on':''}" data-c="${c}">${c==='Todos'?t('Todos','All'):c==='Testes'?t('Testes','Testing'):c}</button>`).join('');
  $('#repos').innerHTML=repos.filter(r=>rpF==='Todos'||r[2]===rpF).map(r=>`<a class="glass repo" data-testid="card-projeto" href="https://github.com/ESTURRARI/${r[0]}" target="_blank" rel="noopener"><em>${r[2]==='Testes'?t('Testes','Testing'):r[2]}</em><b>${r[1]}</b><span>${t(r[3],r[4])}</span><span style="font-size:13px;color:var(--ice)">${r[5]}</span><small>${t('Ver no GitHub →','View on GitHub →')}</small></a>`).join('')
   +(rpF==='Todos'?`<div class="glass repo soon"><em>${t('Em breve','Coming soon')}</em><b>${t('Projetos pessoais no Figma','Personal Figma projects')}</b><span>${t('Estudos de interface e identidade visual.','Interface and visual identity studies.')}</span></div>`:'');
- $('#track').innerHTML=obs.map((o,i)=>`<div class="ob" style="background:linear-gradient(160deg,${o[0]},${o[1]})"><span class="big">${i+1}</span><svg viewBox="0 0 100 100" aria-hidden="true">${icons[o[6]]}</svg><b>${t(o[2],o[3])}</b><span>${t(o[4],o[5])}</span></div>`).join('');
+ $('#steps').innerHTML=steps.map((x,i)=>`<div class="step"><i>${i+1}</i><div><em>${t(x[2],x[3])}</em><b>${t(x[0],x[1])}</b><p>${t(x[4],x[5])}</p></div></div>`).join('');
  $('#vals').innerHTML=vals.map(v=>`<div class="val rv"><b>${t(v[0],v[1])}</b><p>${t(v[2],v[3])}</p></div>`).join('');
  $('#fun').innerHTML=fun.map(f=>`<div class="glass rv"><b class="grad">${t(f[0],f[1])}</b><p>${t(f[2],f[3])}</p></div>`).join('');
  $('#jobs').innerHTML=jobs.map(j=>`<div class="job"><time>${j[0]}</time><div><h3>${t(j[2],j[3])}</h3><em>${j[1]}</em><ul>${j[4].map(x=>`<li>${t(x[0],x[1])}</li>`).join('')}</ul></div></div>`).join('');
@@ -581,7 +568,7 @@ const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');cle
 const ring=$('#ring'),glow=$('#glow');
 addEventListener('pointermove',e=>{
  glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;ring.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
- ring.classList.toggle('big',!!e.target.closest('a,button,.art,.ob'));
+ ring.classList.toggle('big',!!e.target.closest('a,button,.art'));
  const g=e.target.closest('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px')}
  const a=e.target.closest('.art');if(a&&!calm){const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;a.style.setProperty('--x',(x+.5)*100+'%');a.style.setProperty('--y',(y+.5)*100+'%');a.querySelector('img').style.transform=`rotateY(${x*26}deg) rotateX(${-y*26}deg) scale(1.06)`}
  const m=e.target.closest('.mag');if(m&&fine&&!calm){const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`}
@@ -624,8 +611,8 @@ function onScroll(){const y=scrollY,vh=innerHeight,h=document.documentElement;
  // cards empilhados
  if(cur==='inicio'&&innerWidth>860){const cs=$$('#cards .proj');cs.forEach((c,i)=>{const nx=cs[i+1];if(!nx){c.style.transform='';c.style.filter='';return}
   const k=Math.min(1,Math.max(0,1-(nx.getBoundingClientRect().top-90)/c.offsetHeight));c.style.transform=`scale(${1-k*.08})`;c.style.filter=`brightness(${1-k*.5})`})}
- // galeria horizontal presa
- if(cur==='sobre'&&innerWidth>760){const p=$('#pin'),tr=$('#track'),r=p.getBoundingClientRect(),max=tr.scrollWidth-innerWidth+80,k=Math.min(1,Math.max(0,-r.top/(p.offsetHeight-vh)));tr.style.transform=`translateX(${-k*max}px)`}
+ // passos acendem
+ if(cur==='sobre')$$('.step').forEach(st=>st.classList.toggle('lit',st.getBoundingClientRect().top<vh*.72));
  // linha do tempo cresce
  if(cur==='resumo'){const tlE=$('#tl'),r=tlE.getBoundingClientRect(),k=Math.min(1,Math.max(0,(vh*.7-r.top)/r.height));$('#tlfill').style.height=k*(r.height-16)+'px';
   $$('.ev').forEach(ev=>ev.classList.toggle('lit',ev.getBoundingClientRect().top<vh*.7))}
